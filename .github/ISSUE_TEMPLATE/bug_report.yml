@@ -1,0 +1,60 @@
+name: Bug report / بلاغ عن مشكلة
+description: Something does not work as expected in the Windows application or the online optimizer.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting. **Do not attach private videos.** The technical properties of the file are enough (see below).
+        شكرًا لبلاغك. **لا ترفق فيديوهات خاصة.** الخصائص التقنية للملف تكفي (انظر أدناه).
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did it happen? / أين حدثت المشكلة؟
+      options:
+        - Windows application / تطبيق Windows
+        - Online optimizer / الأداة على الويب
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version / الإصدار
+      description: "Windows app: About page. Website: write the date. / التطبيق: صفحة «حول التطبيق». الموقع: اكتب التاريخ."
+      placeholder: "1.1.0"
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System / النظام
+      description: "Windows version, or browser name and version. / إصدار Windows، أو اسم المتصفح وإصداره."
+      placeholder: "Windows 11 23H2 / Chrome 131"
+    validations:
+      required: true
+  - type: dropdown
+    id: engine
+    attributes:
+      label: Engine / المحرك
+      options:
+        - Lite
+        - Classic
+        - Not related to an engine / لا علاقة له بمحرك
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened? / ماذا حدث؟
+      description: "Steps, what you expected, and the exact error text. / الخطوات، وما كنت تتوقعه، ونص الخطأ كما ظهر."
+    validations:
+      required: true
+  - type: textarea
+    id: properties
+    attributes:
+      label: File properties (no content) / خصائص الملف (دون المحتوى)
+      description: |
+        Optional. In the Windows app: Video analysis → Export → TXT, then remove the file name. Or run:
+        `ffprobe -v error -show_entries format=format_name,duration,size:stream=codec_name,codec_type,profile,width,height,r_frame_rate,sample_rate,channels -of default=nw=1 yourfile.mp4`
+      render: text
